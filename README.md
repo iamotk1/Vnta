@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <h2 align="center">تقدیم به حدیث❤️ که منو تو اولین پروژم یاری و تحمل کرد</h2>
 
 # VantaPanel
@@ -864,3 +865,6 @@ MIT. See [LICENSE](LICENSE).
 
 The domain list is assembled from public sources and from testing; it is not
 exhaustive and will drift as services change.
+=======
+# Vnta
+>>>>>>> 164d65995fa585e08ba62ee711920bb161e7c8ad
