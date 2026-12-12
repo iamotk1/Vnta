@@ -3294,7 +3294,7 @@ exit 0
 #    server {
 #        listen 80;
 #        listen [::]:80;
-#        server_name ~^.*\.(playstation\.(net|com)|xboxlive\.com|gamepass\.com|delivery\.mp\.microsoft\.com|blizzard\.com|cdn\.callofduty\.com)$;
+#        server_name ~^.*\.(playstation\.(net|com)|xboxlive\.com|gamepass\.com|delivery\.mp\.microsoft\.com|blizzard\.com|battle\.net|activision\.com|atvi\.com|callofduty\.com|callofdutywarzone\.com|codwarzone\.com|demonware\.net)$;
 #        # The relays this exit serves, one allow line each: written by the
 #        # installer and rewritten by the admin panel when a relay is added
 #        # or taken off - so a second relay no longer means re-running the
@@ -14686,7 +14686,7 @@ exit 0
 #
 #
 ## The names the exit forwards on port 80: its server_name there, the same.
-#CONSOLE_HTTP = re.compile(r"^.*\.(playstation\.(net|com)|xboxlive\.com|gamepass\.com|delivery\.mp\.microsoft\.com|blizzard\.com|cdn\.callofduty\.com)$")
+#CONSOLE_HTTP = re.compile(r"^.*\.(playstation\.(net|com)|xboxlive\.com|gamepass\.com|delivery\.mp\.microsoft\.com|blizzard\.com|battle\.net|activision\.com|atvi\.com|callofduty\.com|callofdutywarzone\.com|codwarzone\.com|demonware\.net)$")
 #
 #
 #def check_host(host, address=None):
@@ -26328,7 +26328,7 @@ exit 0
 #
 #
 ## The names the exit forwards on port 80: its server_name there, the same.
-#CONSOLE_HTTP = re.compile(r"^.*\.(playstation\.(net|com)|xboxlive\.com|gamepass\.com|delivery\.mp\.microsoft\.com|blizzard\.com|cdn\.callofduty\.com)$")
+#CONSOLE_HTTP = re.compile(r"^.*\.(playstation\.(net|com)|xboxlive\.com|gamepass\.com|delivery\.mp\.microsoft\.com|blizzard\.com|battle\.net|activision\.com|atvi\.com|callofduty\.com|callofdutywarzone\.com|codwarzone\.com|demonware\.net)$")
 #
 #
 #def check_host(host, address=None):
