@@ -38,7 +38,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 # What this file is. Written to the machine once an install finishes, so the
 # next run can tell whether it is an upgrade, a re-run, or somebody about to
 # put an older version over a newer one by accident.
-VERSION="0.0.2"
+VERSION="0.0.3"
 
 # What this install did, so uninstall can undo exactly that and nothing more.
 # Without it, removal would be guesswork: whether dnsmasq was ours or already
@@ -3054,10 +3054,10 @@ exit 0
 ##
 ##      demonware.net          lsg, genesis.stun, loginservice, user-consent
 ##
-##    Four names under it are the exception, and are routed on purpose: they
+##    Six names under it are the exception, and are routed on purpose: they
 ##    answer 403 to an Iranian address and 200 through the exit (user-consent.prod,
 ##    objectstore-publishers-cod.prod, objectstore-cloud-prod-rex.egcp,
-##    rex-gvs.prod). They are in domains.txt, and being longer than the zone
+##    rex-gvs.prod, objectstore-publishers-rex.prod, objectstore-publishers-content-in-cloud-media-prod-rex.egcp - the last two carry the in-game download, HILLCAT when direct). They are in domains.txt, and being longer than the zone
 ##    they beat the line below.
 ##
 ##    Enlisted signs in on TCP 7853 and 8443, which the relay does not carry:
@@ -37639,6 +37639,8 @@ exit 0
 #oaiusercontent.com
 #objectstore-cloud-prod-rex.egcp.demonware.net
 #objectstore-publishers-cod.prod.demonware.net
+#objectstore-publishers-content-in-cloud-media-prod-rex.egcp.demonware.net
+#objectstore-publishers-rex.prod.demonware.net
 #offworldindustries.com
 #ollama.com
 #oncehuman.game
@@ -38162,6 +38164,8 @@ exit 0
 #            "infinityward.com",
 #            "objectstore-cloud-prod-rex.egcp.demonware.net",
 #            "objectstore-publishers-cod.prod.demonware.net",
+#            "objectstore-publishers-content-in-cloud-media-prod-rex.egcp.demonware.net",
+#            "objectstore-publishers-rex.prod.demonware.net",
 #            "overwatch2.com",
 #            "playoverwatch.com",
 #            "ravensoftware.com",
