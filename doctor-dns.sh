@@ -38,7 +38,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 # What this file is. Written to the machine once an install finishes, so the
 # next run can tell whether it is an upgrade, a re-run, or somebody about to
 # put an older version over a newer one by accident.
-VERSION="0.0.5"
+VERSION="0.0.6"
 
 # What this install did, so uninstall can undo exactly that and nothing more.
 # Without it, removal would be guesswork: whether dnsmasq was ours or already
@@ -3549,6 +3549,15 @@ exit 0
 #}
 #
 #stream {
+#    # The list of names port 443 may carry is a hostname map, and nginx files
+#    # each key in a bucket of 64 bytes by default. One name longer than that -
+#    # Demonware's objectstore-publishers-content-in-cloud-media-prod-rex.egcp...
+#    # is 74 - and `nginx -t` refuses the whole list ("could not build map_hash"),
+#    # so smartdns-sync keeps the old one and every name added since is sent to
+#    # the closed port: the game reaches the relay and is cut at once (HILLCAT).
+#    # A name can be 253 bytes; this takes any of them.
+#    map_hash_bucket_size 512;
+#
 #    # One line per connection, for the customer's "used by service" chart:
 #    # who, which port, which name they asked for, and how much went each way.
 #    # smartdns-sync reads it every half minute, adds it up by service and

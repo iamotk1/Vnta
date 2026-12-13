@@ -24,7 +24,14 @@ done
 echo
 echo ">>> NOW open the game and let it fail. Recording $SECS s ..."
 rm -f "$PCAP"
+# The service empties /run/smartdns-usage every few minutes, so what is wanted is
+# copied out while it is being written, not read afterwards.
+USAGE=/root/usage-diag.txt
+: > "$USAGE"
+tail -F /run/smartdns-usage 2>/dev/null | grep --line-buffered "^$CLIENT " >> "$USAGE" &
+TAILPID=$!
 timeout "$SECS" tcpdump -ni any -s0 "udp port 53 and src host $CLIENT" -w "$PCAP" >/dev/null 2>&1
+sleep 12; pkill -P $$ -f "tail -F /run/smartdns-usage" 2>/dev/null; kill $TAILPID 2>/dev/null
 echo
 echo "names the client asked for, and where each one goes:"
 tcpdump -nr "$PCAP" 2>/dev/null | sed -nE 's/.* (A|AAAA)\? ([^ ]+) .*/\2/p' \
@@ -40,5 +47,5 @@ tcpdump -nr "$PCAP" 2>/dev/null | sed -nE 's/.* (A|AAAA)\? ([^ ]+) .*/\2/p' \
     esac
   done
 echo
-echo "this client's connections through the service (last 40):"
-grep "^$CLIENT " /run/smartdns-usage 2>/dev/null | tail -40
+echo "this client's connections through the service (recorded while it ran, last 40):"
+tail -40 "$USAGE"

@@ -26,7 +26,14 @@ echo "routed answer     : ${ROUTED_IP:-NONE}   (gaijin.net must answer the servi
 echo
 echo ">>> NOW open War Thunder Mobile and wait on the loading screen. Recording $SECS s ..."
 rm -f "$PCAP"
+# The service empties /run/smartdns-usage every few minutes, so what is wanted is
+# copied out while it is being written, not read afterwards.
+USAGE=/root/usage-diag.txt
+: > "$USAGE"
+tail -F /run/smartdns-usage 2>/dev/null | grep --line-buffered "^$CLIENT " >> "$USAGE" &
+TAILPID=$!
 timeout "$SECS" tcpdump -ni any -s0 "host $CLIENT" -w "$PCAP" >/dev/null 2>&1
+sleep 12; pkill -P $$ -f "tail -F /run/smartdns-usage" 2>/dev/null; kill $TAILPID 2>/dev/null
 echo
 echo "1) names the phone asked for:"
 tcpdump -nr "$PCAP" "udp port 53" 2>/dev/null | sed -nE 's/.* (A|AAAA)\? ([^ ]+) .*/\2/p' \
@@ -47,5 +54,5 @@ tcpdump -nnr "$PCAP" "not port 443 and not port 80 and not port 53" 2>/dev/null 
       END{for(p in cnt) printf "  port %-6s %d packets from the phone\n", p, cnt[p]}' | sort -k2 -n
 echo "  (nothing listed = the game uses only 443/80 here)"
 echo
-echo "3) this phone's connections through the service (last 60):"
-grep "^$CLIENT " /run/smartdns-usage 2>/dev/null | tail -60
+echo "3) this phone's connections through the service (recorded while it ran, last 60):"
+tail -60 "$USAGE"

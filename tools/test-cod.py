@@ -70,6 +70,14 @@ cod = next(g for s in services for g in s["groups"] if "callofduty.com" in g["do
 check("while Call of Duty's sites and accounts stay routed",
       "activision.com" in cod["domains"] and "callofduty.com" in cod["domains"])
 
+print("the relay's list of names for 443")
+relay = read("templates/relay-nginx.conf")
+bucket = int(__import__("re").search(r"map_hash_bucket_size\s+(\d+);", relay).group(1)) \
+    if "map_hash_bucket_size" in relay else 64
+check("its hash holds the longest name that is routed (nginx -t refuses the list otherwise)",
+      bucket >= 2 * max(len(l) for l in listed if l) and relay.index("map_hash_bucket_size") < relay.index("smartdns-sni-allow.map"),
+      "bucket %d, longest %d" % (bucket, max(len(l) for l in listed if l)))
+
 print("smartdns bypass")
 cli = read("templates/smartdns")
 check("a routed name is refused, with what to do instead",
