@@ -38,7 +38,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 # What this file is. Written to the machine once an install finishes, so the
 # next run can tell whether it is an upgrade, a re-run, or somebody about to
 # put an older version over a newer one by accident.
-VERSION="0.0.6"
+VERSION="0.0.7"
 
 # What this install did, so uninstall can undo exactly that and nothing more.
 # Without it, removal would be guesswork: whether dnsmasq was ours or already
@@ -3066,6 +3066,14 @@ exit 0
 ##      mgate-jupiter-01.enlisted.net   login gateway
 ##      mgate-jupiter-02.enlisted.net   login gateway
 ##
+##    War Thunder Mobile is the same engine and the same kind of gate: it loads
+##    its profile over 443 (routed, fine) and then goes to the mgate-wtm
+##    gateways, on TCP/UDP ports the relay does not carry (the capture from a
+##    phone: 8443, 20011 and 7853 towards the relay, nothing back - it stays on
+##    the loading screen after the update check passed):
+##
+##      mgate-wtm-01/02/03.warthunder.com, mgate-wtm-fallback-01.warthunder.com
+##
 ##    GTA Online fails with 0x50060190 when its sign-in is relayed; the rest
 ##    of rockstargames.com stays routed:
 ##
@@ -3126,6 +3134,10 @@ exit 0
 #server=/demonware.net/#
 #server=/mgate-jupiter-01.enlisted.net/#
 #server=/mgate-jupiter-02.enlisted.net/#
+#server=/mgate-wtm-01.warthunder.com/#
+#server=/mgate-wtm-02.warthunder.com/#
+#server=/mgate-wtm-03.warthunder.com/#
+#server=/mgate-wtm-fallback-01.warthunder.com/#
 #server=/cloud.rockstargames.com/#
 #server=/prod-locator-cloud.rockstargames.com/#
 #server=/ros.rockstargames.com/#
@@ -39938,6 +39950,18 @@ exit 0
 #          "domains": [
 #            "mgate-jupiter-01.enlisted.net",
 #            "mgate-jupiter-02.enlisted.net"
+#          ]
+#        },
+#        {
+#          "key": "wtm",
+#          "label": "War Thunder Mobile — سرورهای ورود",
+#          "opt_in": true,
+#          "note": "روشن کردنش لودینگ War Thunder Mobile را خراب می‌کند — gateهای بازی روی پورت‌های ۷۸۵۳، ۸۴۴۳ و ۲۰۰۱۱ هستند و رله فقط ۸۰ و ۴۴۳ را می‌برد",
+#          "domains": [
+#            "mgate-wtm-01.warthunder.com",
+#            "mgate-wtm-02.warthunder.com",
+#            "mgate-wtm-03.warthunder.com",
+#            "mgate-wtm-fallback-01.warthunder.com"
 #          ]
 #        },
 #        {

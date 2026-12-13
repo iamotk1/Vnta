@@ -1999,6 +1999,18 @@
           ]
         },
         {
+          "key": "wtm",
+          "label": "War Thunder Mobile — سرورهای ورود",
+          "opt_in": true,
+          "note": "روشن کردنش لودینگ War Thunder Mobile را خراب می‌کند — gateهای بازی روی پورت‌های ۷۸۵۳، ۸۴۴۳ و ۲۰۰۱۱ هستند و رله فقط ۸۰ و ۴۴۳ را می‌برد",
+          "domains": [
+            "mgate-wtm-01.warthunder.com",
+            "mgate-wtm-02.warthunder.com",
+            "mgate-wtm-03.warthunder.com",
+            "mgate-wtm-fallback-01.warthunder.com"
+          ]
+        },
+        {
           "key": "rockstar",
           "label": "Rockstar — احراز هویت GTA Online",
           "opt_in": true,
