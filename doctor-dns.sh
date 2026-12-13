@@ -38,7 +38,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 # What this file is. Written to the machine once an install finishes, so the
 # next run can tell whether it is an upgrade, a re-run, or somebody about to
 # put an older version over a newer one by accident.
-VERSION="0.0.4"
+VERSION="0.0.5"
 
 # What this install did, so uninstall can undo exactly that and nothing more.
 # Without it, removal would be guesswork: whether dnsmasq was ours or already
@@ -3052,12 +3052,13 @@ exit 0
 ##    and Warzone stop at "Networking failed to start" (HUENEME - NEGEV);
 ##    resolved directly they come up (reported from a PS5 in Tehran, 0.8.5).
 ##
-##      demonware.net          lsg, genesis.stun (the rest, below, are routed)
+##      demonware.net          lsg, genesis.stun, loginservice (sign-in: its ticket is tied to the address, so it
+##                             must leave from the same one as the lobby)
 ##
-##    Seven names under it are the exception, and are routed on purpose: they
+##    Six names under it are the exception, and are routed on purpose: they
 ##    answer 403 to an Iranian address and 200 through the exit (user-consent.prod,
 ##    objectstore-publishers-cod.prod, objectstore-cloud-prod-rex.egcp,
-##    rex-gvs.prod, rex-steam-loginservice.prod (Steam login, 403 direct), objectstore-publishers-rex.prod, objectstore-publishers-content-in-cloud-media-prod-rex.egcp - the last two carry the in-game download, HILLCAT when direct). They are in domains.txt, and being longer than the zone
+##    rex-gvs.prod, objectstore-publishers-rex.prod, objectstore-publishers-content-in-cloud-media-prod-rex.egcp - the last two carry the in-game download, HILLCAT when direct). They are in domains.txt, and being longer than the zone
 ##    they beat the line below.
 ##
 ##    Enlisted signs in on TCP 7853 and 8443, which the relay does not carry:
@@ -37728,7 +37729,6 @@ exit 0
 #researchgate.net
 #respawn.com
 #rex-gvs.prod.demonware.net
-#rex-steam-loginservice.prod.demonware.net
 #rgpub.io
 #riotcdn.net
 #riotgames.co.kr
@@ -38171,7 +38171,6 @@ exit 0
 #            "playoverwatch.com",
 #            "ravensoftware.com",
 #            "rex-gvs.prod.demonware.net",
-#            "rex-steam-loginservice.prod.demonware.net",
 #            "sledgehammergames.com",
 #            "treyarch.com",
 #            "user-consent.prod.demonware.net",

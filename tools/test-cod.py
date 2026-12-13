@@ -37,7 +37,7 @@ print("Demonware")
 check("the main resolver asks for it directly",
       "server=/demonware.net/#" in read("common/bypass.conf").splitlines())
 listed = [l.strip() for l in read("domains/domains.txt").splitlines()]
-# These seven answer 403 to an Iranian address and 200 through the exit, so each
+# These six answer 403 to an Iranian address and 200 through the exit, so each
 # is routed on its own - the longer name wins over the bypass of the zone - while
 # lobby, STUN and sign-in stay direct.
 ROUTED_DEMONWARE = {
@@ -46,17 +46,22 @@ ROUTED_DEMONWARE = {
     "objectstore-publishers-rex.prod.demonware.net",
     "objectstore-publishers-content-in-cloud-media-prod-rex.egcp.demonware.net",
     "rex-gvs.prod.demonware.net",
-    "rex-steam-loginservice.prod.demonware.net",
     "user-consent.prod.demonware.net",
 }
-check("only seven names under it are on the shared routed list, the zone itself is not",
+check("only six names under it are on the shared routed list, the zone itself is not",
       {l for l in listed if l == "demonware.net" or l.endswith(".demonware.net")}
       == ROUTED_DEMONWARE)
 services = json.loads(read("domains/services.json"))["services"]
 routed = [d for s in services if s["key"] != "bypass" for g in s["groups"] for d in g["domains"]
           if d == "demonware.net" or d.endswith(".demonware.net")]
-check("and the same seven are all a template can route",
+check("and the same six are all a template can route",
       set(routed) == ROUTED_DEMONWARE and len(routed) == len(ROUTED_DEMONWARE), routed)
+# Sign-in must come from the same address as the lobby: the ticket it hands out is
+# tied to it. Routed, the game stops at "Failed to login to online services"
+# (DETRICK - GEILENKIRCHEN). A 403 on a bare GET proves nothing - compare it with
+# the answer through the exit before calling a name blocked.
+check("sign-in is not routed, it stays with the lobby",
+      "rex-steam-loginservice.prod.demonware.net" not in listed and "rex-steam-loginservice.prod.demonware.net" not in routed)
 group = next(g for s in services if s["key"] == "bypass" for g in s["groups"]
              if g["key"] == "demonware")
 check("every template bypasses it, the group being locked",

@@ -574,7 +574,6 @@ replit.com
 researchgate.net
 respawn.com
 rex-gvs.prod.demonware.net
-rex-steam-loginservice.prod.demonware.net
 rgpub.io
 riotcdn.net
 riotgames.co.kr

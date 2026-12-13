@@ -4,7 +4,9 @@
 # Records which names the client asks for, says which of them go through the
 # service and which go direct, and for the direct ones asks over HTTPS from
 # this (Iranian) machine - a 403 or a dead connection on a Call of Duty name
-# is exactly what ends in "DOWNLOAD FAILED / HILLCAT".
+# is only a block if the same name answers differently through the service
+# (a bare 403 can be an ordinary answer). 000 on both = not an https name.
+# What ends in "DOWNLOAD FAILED / HILLCAT".
 CLIENT="${1:?usage: cod-diagnose.sh <client-ip> [seconds]}"
 SECS="${2:-90}"
 [ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
@@ -32,7 +34,8 @@ tcpdump -nr "$PCAP" 2>/dev/null | sed -nE 's/.* (A|AAAA)\? ([^ ]+) .*/\2/p' \
     case "$n" in
       *activision*|*callofduty*|*demonware*|*blizzard*|*battle.net*|*cod*|*akamai*|*cdn*|*gaming-sdk*|*infinityward*|*treyarch*|*sledgehammer*)
         code="$(curl -s -o /dev/null -m 8 -w '%{http_code}' "https://$n/" 2>/dev/null)"
-        printf '  DIRECT  %-70s HTTPS from here: %s\n' "$n" "$code" ;;
+        via="$(curl -s -o /dev/null -m 8 --resolve "$n:443:$ROUTED_IP" -w '%{http_code}' "https://$n/" 2>/dev/null)"
+        printf '  DIRECT  %-62s direct: %s   through the service: %s\n' "$n" "$code" "$via" ;;
       *) printf '  direct  %s\n' "$n" ;;
     esac
   done
